@@ -1,0 +1,6 @@
+/* Desktop-specific hook; detailed rules are injected by the initializer. */
+@media (min-width: 1001px) {
+  html.feishu-desktop-im-theme {
+    --feishu-desktop-layout-mode: desktop;
+  }
+}

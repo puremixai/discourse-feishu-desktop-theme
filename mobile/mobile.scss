@@ -1,0 +1,6 @@
+/* Keep the native page usable on narrow screens while the desktop layout collapses. */
+@media (max-width: 1000px) {
+  html.feishu-desktop-im-theme.feishu-desktop-locked body {
+    overflow: auto;
+  }
+}

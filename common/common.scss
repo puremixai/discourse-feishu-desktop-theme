@@ -1,0 +1,48 @@
+/*
+ * Structural fallbacks for the runtime layout injected by the initializer.
+ * The detailed tokens and component rules live with the route-aware runtime
+ * so the theme can keep the native Discourse fallback available.
+ */
+html.feishu-desktop-im-theme {
+  --feishu-desktop-rail-width: 230px;
+  --feishu-desktop-nav-width: 240px;
+  --feishu-desktop-strip-width: 48px;
+  --feishu-desktop-list-width: 360px;
+}
+
+html.feishu-desktop-im-theme.feishu-desktop-locked body {
+  overflow: hidden;
+}
+
+.feishu-desktop-rail,
+.feishu-desktop-strip,
+.feishu-desktop-list-panel,
+.feishu-desktop-chat-panel {
+  box-sizing: border-box;
+}
+
+.feishu-desktop-rail {
+  width: var(--feishu-desktop-rail-width);
+}
+
+.feishu-desktop-list-panel {
+  width: var(--feishu-desktop-list-width);
+}
+
+.feishu-desktop-chat-panel {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  html.feishu-desktop-im-theme {
+    --feishu-desktop-rail-width: 0px;
+    --feishu-desktop-nav-width: 0px;
+    --feishu-desktop-strip-width: 0px;
+    --feishu-desktop-list-width: min(360px, 100vw);
+  }
+
+  .feishu-desktop-rail,
+  .feishu-desktop-strip {
+    display: none;
+  }
+}
