@@ -19,7 +19,7 @@ Install the theme from the Discourse admin panel, or add this directory as a Git
 For a local archive:
 
 ```text
-feishu-desktop-theme-v0.1.0.tar.gz
+feishu-desktop-theme-v0.1.1.tar.gz
 ```
 
 After installation, select `feishu-desktop` in the site's theme settings and preview it with an administrator account before making it the default theme.
@@ -44,4 +44,4 @@ This project is released under the [MIT License](LICENSE). Reference-derived por
 
 ## Status
 
-Version `0.1.0` is an initial desktop-focused adaptation. Validate the theme against your Discourse version and browser matrix before production rollout.
+Version `0.1.1` is the first compatibility patch for current Discourse theme APIs. Validate the theme against your Discourse version and browser matrix before production rollout.

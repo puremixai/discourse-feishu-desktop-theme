@@ -49,6 +49,7 @@ import { apiInitializer } from "discourse/lib/api";
   };
 
   const FAVICON_URI = "";
+  let discourseApiContainer = null;
 
   /* 置顶头像：5 个群组图标（原图提取，128px PNG） */
   const PIN_AVATARS = [
@@ -2761,6 +2762,7 @@ import { apiInitializer } from "discourse/lib/api";
 
   function getEmberOwner() {
     try {
+      if (discourseApiContainer?.lookup) return discourseApiContainer;
       if (window.Discourse?.__container__) return window.Discourse.__container__;
 
       // Ember.Namespace 反查 Discourse 应用
@@ -2772,17 +2774,6 @@ import { apiInitializer } from "discourse/lib/api";
         );
         if (app?.__container__) return app.__container__;
         if (typeof app?.lookup === "function") return app;
-      }
-
-      const mod =
-        discourseRequire("discourse-common/lib/get-owner") ||
-        discourseRequire("discourse/lib/get-owner");
-      if (mod) {
-        const owner =
-          (typeof mod.getOwnerWithFallback === "function" && mod.getOwnerWithFallback(window.Discourse)) ||
-          (typeof mod.getOwner === "function" && mod.getOwner(window.Discourse)) ||
-          null;
-        if (owner) return owner;
       }
 
       try {
@@ -3479,10 +3470,8 @@ import { apiInitializer } from "discourse/lib/api";
     scheduleApply();
   }
 
-  bootstrap();
-
 export default apiInitializer((api) => {
+  discourseApiContainer = api.container;
   bootstrap();
   api.onPageChange(() => scheduleApply());
 });
-
